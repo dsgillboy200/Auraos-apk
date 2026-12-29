@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/aura_bg"
+    android:fitsSystemWindows="true">
+
+    <!-- Layer 1: Main AuraOS WebView -->
+    <WebView
+        android:id="@+id/mainWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Layer 2: Native In-App Browser Overlay (bypasses iframe X-Frame-Options / CSP) -->
+    <LinearLayout
+        android:id="@+id/overlayContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/aura_bg"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:elevation="12dp">
+
+        <!-- Slim native toolbar -->
+        <LinearLayout
+            android:id="@+id/overlayTopBar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/aura_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageButton
+                android:id="@+id/btnOverlayBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_back" />
+
+            <ImageButton
+                android:id="@+id/btnOverlayForward"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_forward"
+                android:padding="8dp"
+                android:src="@drawable/ic_forward" />
+
+            <ImageButton
+                android:id="@+id/btnOverlayReload"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_reload"
+                android:padding="8dp"
+                android:src="@drawable/ic_reload" />
+
+            <TextView
+                android:id="@+id/tvOverlayTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/overlay_default_title"
+                android:textColor="@color/aura_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnOverlayToggleUA"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_toggle_ua"
+                android:padding="8dp"
+                android:src="@drawable/ic_desktop" />
+
+            <ImageButton
+                android:id="@+id/btnOverlayExternal"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_open_external"
+                android:padding="8dp"
+                android:src="@drawable/ic_open_external" />
+
+            <ImageButton
+                android:id="@+id/btnOverlayClose"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_close_overlay"
+                android:padding="8dp"
+                android:src="@drawable/ic_close" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/aura_surface_border" />
+
+        <ProgressBar
+            android:id="@+id/overlayProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="false"
+            android:max="100"
+            android:progressTint="@color/aura_accent_active"
+            android:visibility="gone" />
+
+        <WebView
+            android:id="@+id/overlayWebView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>
