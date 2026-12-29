@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Auto-organize flat Android files
+      - name: Auto-organize flat Android files & fix URL
         run: |
           mkdir -p app/src/main/java/com/auraos/dex
           mkdir -p app/src/main/res/layout app/src/main/res/values app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
@@ -23,6 +23,9 @@ jobs:
           for f in ic_launcher.xml ic_launcher_round.xml; do [ -f "$f" ] && mv "$f" app/src/main/res/mipmap-anydpi-v26/ || true; done
           for f in ic_*.xml; do [ -f "$f" ] && mv "$f" app/src/main/res/drawable/ || true; done
           [ -f proguard-rules.pro ] && mv proguard-rules.pro app/ || true
+          sed -i 's|https://dsgillboy200.github.io/index.html|https://dsgillboy200.github.io/aura-os/index.html|g' app/src/main/java/com/auraos/dex/MainActivity.kt
+          sed -i 's|https://dsgillboy200.github.io/"|https://dsgillboy200.github.io/aura-os/"|g' app/src/main/java/com/auraos/dex/MainActivity.kt
+          sed -i 's|https://dsgillboy200.github.io"|https://dsgillboy200.github.io/aura-os/"|g' app/src/main/java/com/auraos/dex/MainActivity.kt
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
               repositories {
